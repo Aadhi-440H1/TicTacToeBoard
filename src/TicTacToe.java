@@ -1,19 +1,18 @@
-import java.util.Scanner;
 
 public class TicTacToe {
 
     public static void main(String[] args) {
+        int slot = 1;
 
-        int slot = getUserSlot();
-        System.out.println("Slot entered: " + slot);
+        System.out.println("Row: " + getRowFromSlot(slot));
+        System.out.println("Column: " + getColFromSlot(slot));
     }
 
-    static int getUserSlot() {
-        Scanner scanner = new Scanner(System.in);
+    static int getRowFromSlot(int slot) {
+        return (slot - 1) / 3;
+    }
 
-        System.out.print("Enter a slot number (1-9): ");
-        int slot = scanner.nextInt();
-
-        return slot;
+    static int getColFromSlot(int slot) {
+        return (slot - 1) % 3;
     }
 }
