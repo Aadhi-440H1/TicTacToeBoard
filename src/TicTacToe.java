@@ -1,16 +1,29 @@
 public class TicTacToe {
-    static char[][] board = {
-            {'-', '-', '-'},
-            {'-', '-', '-'},
-            {'-', '-', '-'}
-    };
+    static char[][] board = new char[3][3];
     public static void main(String[] args) {
-        System.out.println(isValidMove(1, 1));
+        initializeBoard();
+        placeMove(0, 0, 'X');
+        printBoard();
     }
-    static boolean isValidMove(int row, int col) {
-        if (row < 0 || row >= 3 || col < 0 || col >= 3) {
-            return false;
+    static void initializeBoard() {
+        for (int i = 0; i < 3; i++) {
+            for (int j = 0; j < 3; j++) {
+                board[i][j] = '-';
+            }
         }
-        return board[row][col] == '-';
+    }
+    static void placeMove(int row, int col, char symbol) {
+        board[row][col] = symbol;
+    }
+    static void printBoard() {
+        System.out.println("-------------");
+        for (int i = 0; i < 3; i++) {
+            System.out.print("| ");
+            for (int j = 0; j < 3; j++) {
+                System.out.print(board[i][j] + " | ");
+            }
+            System.out.println();
+            System.out.println("-------------");
+        }
     }
 }
