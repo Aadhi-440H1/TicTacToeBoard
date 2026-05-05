@@ -17,7 +17,6 @@ public class TicTacToe {
 
             gameOver = true;
         }
-
         System.out.println("Game Over");
     }
 }
